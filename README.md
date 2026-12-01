@@ -1183,9 +1183,11 @@ React. Un dominio, sin CORS, sin variable de API, más barato.
 
    `PORT` lo inyecta Railway; no lo definas a mano.
 
-5. **Comandos**, en el panel del servicio (*Settings*). Desde el 1 de diciembre de 2026
-   Railway dejó de leer `railway.json` («Config as Code»), así que el repositorio ya no lo
-   trae y todo se configura en el panel:
+5. **Comandos**, en el panel del servicio (*Settings*). Railway retiró `railway.json`
+   («Config as Code»): según el aviso del propio panel, los archivos existentes funcionan
+   hasta el 1 de enero de 2027, y mientras el archivo está en el repositorio esos campos
+   quedan bloqueados en el panel. Por eso el repositorio ya no lo trae y todo se configura
+   en el panel:
 
    | Sección | Campo | Valor |
    | --- | --- | --- |
