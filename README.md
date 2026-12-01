@@ -1183,20 +1183,25 @@ React. Un dominio, sin CORS, sin variable de API, más barato.
 
    `PORT` lo inyecta Railway; no lo definas a mano.
 
-5. **Comandos** (ya vienen en `railway.json`, no hay que tocarlos):
+5. **Comandos**, en el panel del servicio (*Settings*). Desde el 1 de diciembre de 2026
+   Railway dejó de leer `railway.json` («Config as Code»), así que el repositorio ya no lo
+   trae y todo se configura en el panel:
 
-   | | |
-   | --- | --- |
-   | Build | `npm run build` |
-   | Start | `npm start` |
-   | Healthcheck | `/api/salud` |
+   | Sección | Campo | Valor |
+   | --- | --- | --- |
+   | Build | Builder | Railpack (el de Railway por defecto; Nixpacks quedó obsoleto) |
+   | Build | Custom Build Command | `npm run build` |
+   | Deploy | Custom Start Command | `npm start` |
+   | Deploy | Healthcheck Path | `/api/salud` (timeout 120 s) |
+   | Deploy | Restart Policy | On Failure, 5 reintentos |
 
    `npm start` corre `prisma migrate deploy` antes de levantar el servidor, así que **cada
    despliegue aplica las migraciones pendientes solo**.
 
-   > El build **no** debe repetir `npm ci`: Nixpacks ya instala las dependencias en su
-   > propia fase, y un segundo `npm ci` falla con `EBUSY` al intentar borrar
-   > `node_modules/.cache`, que el builder tiene montado como caché.
+   > El build **no** debe repetir `npm ci`: el builder ya instala las dependencias en su
+   > propia fase (con `postinstall` genera el cliente de Prisma), y un segundo `npm ci`
+   > puede fallar con `EBUSY` al intentar borrar `node_modules/.cache` si el builder lo
+   > tiene montado como caché.
    >
    > Vite y Tailwind son devDependencies y con `NODE_ENV=production` npm las omitiría, así
    > que el `.npmrc` de la raíz lleva `include=dev` para forzar su instalación.
